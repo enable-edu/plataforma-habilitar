@@ -190,7 +190,7 @@ function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
   parts.push(h,nm,d);off+=h.length+nm.length+d.length}
  const size=cd.reduce((s,x)=>s+x.length,0);
  return new Blob([...parts,...cd,u([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[off,4],[0,2]])],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
-const xesc=s=>String(s).replace(/[^\t\n\r\x20-퟿-�\u{10000}-\u{10FFFF}]/gu,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const xesc=s=>String(s).replace(/[^\t\n\r\x20-퟿- \u{10000}-\u{10FFFF}]/gu,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const colName=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
 function makeXlsx(sheets){ /* sheets: [{name,rows,widths}] ; la primera fila es encabezado */
  const ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',R="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
